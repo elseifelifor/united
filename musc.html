@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #ff3366;
+        }
+        
+        .subtitle {
+            color: #a0a0c0;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Стили для форм регистрации/входа */
+        .auth-container {
+            display: none;
+            background: rgba(15, 10, 25, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto 40px;
+        }
+        
+        .auth-container.active {
+            display: block;
+        }
+        
+        .auth-container h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+            color: #f1f1f1;
+            font-size: 1.5rem;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .auth-container h2 i {
+            color: #ff3366;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            color: #b0b0d0;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(20, 15, 30, 0.8);
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            border-color: #ff3366;
+        }
+        
+        .auth-btn {
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .auth-btn:hover {
+            background: linear-gradient(90deg, #ff0040 0%, #00bfff 100%);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        .auth-switch a {
+            color: #33ccff;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        
+        .login-info {
+            color: #a0a0c0;
+            font-size: 0.85rem;
+            margin-top: -10px;
+            font-style: italic;
+        }
+        
+        .user-info {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 10, 25, 0.9);
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 51, 102, 0.3);
+        }
+        
+        .user-info.active {
+            display: flex;
+        }
+        
+        .user-details {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff3366;
+            border: 1px solid rgba(255, 51, 102, 0.5);
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 51, 102, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .player-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (min-width: 768px) {
+            .player-container {
+                flex-direction: row;
+            }
+        }
+        
+        .player {
+            flex: 1;
+            background: rgba(15, 10, 25, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+        }
+        
+        .playlist {
+            flex: 1;
+            background: rgba(15, 10, 25, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(51, 204, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 204, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            max-height: 650px;
+            position: relative;
+        }
+        
+        .playlist h2, .player h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #f1f1f1;
+            font-size: 1.5rem;
+        }
+        
+        .playlist h2 i, .player h2 i {
+            color: #ff3366;
+        }
+        
+        .playlist h2 i {
+            color: #33ccff;
+        }
+        
+        .current-track {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .album-cover {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            border: 3px solid rgba(255, 51, 102, 0.4);
+            position: relative;
+        }
+        
+        .album-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 51, 102, 0.2), rgba(51, 204, 255, 0.2));
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 0;
+        }
+        
+        .track-title {
+            font-size: 1.7rem;
+            margin-bottom: 5px;
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .track-artist {
+            color: #b0b0d0;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .progress-area {
+            margin: 25px 0;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            border-radius: 10px;
+            position: relative;
+            transition: width 0.1s linear;
+        }
+        
+        .progress::after {
+            content: '';
+            position: absolute;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #ffffff;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.8);
+        }
+        
+        .timer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #a0a0c0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 51, 102, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .play-pause {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.4);
+        }
+        
+        .play-pause:hover {
+            background: linear-gradient(90deg, #ff0040 0%, #00bfff 100%);
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.6);
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .volume-container i {
+            color: #a0a0c0;
+        }
+        
+        .volume-slider {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .volume-percentage {
+            height: 100%;
+            width: 70%;
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            border-radius: 10px;
+        }
+        
+        .playlist-items-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-bottom: 15px;
+            max-height: 400px;
+        }
+        
+        .playlist-items {
+            list-style: none;
+        }
+        
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(40, 20, 60, 0.5);
+            border-left: 4px solid transparent;
+        }
+        
+        .playlist-item:hover {
+            background: rgba(255, 51, 102, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .playlist-item.active {
+            background: rgba(255, 51, 102, 0.3);
+            border-left: 4px solid #ff3366;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.2);
+        }
+        
+        .playlist-item-cover {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-right: 15px;
+            border: 2px solid rgba(255, 51, 102, 0.3);
+        }
+        
+        .playlist-item-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .playlist-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .playlist-item-title {
+            font-weight: 600;
+            margin-bottom: 3px;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .playlist-item-artist {
+            font-size: 0.9rem;
+            color: #b0b0d0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .playlist-item-duration {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+        
+        .empty-playlist {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a0a0c0;
+            font-style: italic;
+        }
+        
+        .empty-playlist i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: rgba(255, 51, 102, 0.5);
+        }
+        
+        .add-track-container {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .upload-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .upload-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .upload-btn {
+            background: linear-gradient(90deg, #ff3366 0%, #33ccff 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .upload-btn:hover {
+            background: linear-gradient(90deg, #ff0040 0%, #00bfff 100%);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+        }
+        
+        .url-input-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .url-input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(51, 204, 255, 0.3);
+            background: rgba(20, 15, 30, 0.8);
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        
+        .url-input:focus {
+            border-color: #33ccff;
+        }
+        
+        .url-add-btn {
+            background: linear-gradient(90deg, #33ccff 0%, #ff3366 100%);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .url-add-btn:hover {
+            background: linear-gradient(90deg, #00bfff 0%, #ff0040 100%);
+            transform: scale(1.05);
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-info {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .uploaded-files {
+            margin-top: 15px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(30, 20, 40, 0.5);
+            border-radius: 10px;
+        }
+        
+        .uploaded-files h4 {
+            margin-bottom: 8px;
+            color: #ff3366;
+            font-size: 1rem;
+        }
+        
+        .uploaded-file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .footer-note {
+            text-align: center;
+            color: #a0a0c0;
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 51, 102, 0.2);
+            width: 100%;
+        }
+        
+        .genre-tag {
+            display: inline-block;
+            background: rgba(255, 51, 102, 0.2);
+            color: #ff66cc;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+        
+        /* Стилизация скроллбара */
+        .playlist-items-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .playlist-items-container::-webkit-scrollbar-track {
+            background: rgba(15, 10, 25, 0.8);
+            border-radius: 10px;
+            margin: 5px 0;
+        }
+        
+        .playlist-items-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 51, 102, 0.5);
+            border-radius: 10px;
+        }
+        
+        .playlist-items-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 51, 102, 0.7);
+        }
+        
+        .uploaded-files::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .uploaded-files::-webkit-scrollbar-track {
+            background: rgba(20, 15, 30, 0.8);
+            border-radius: 10px;
+        }
+        
+        .uploaded-files::-webkit-scrollbar-thumb {
+            background: rgba(51, 204, 255, 0.5);
+            border-radius: 10px;
+        }
+        
+        /* Анимации */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .playing .album-cover img {
+            animation: rotate 15s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 51, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 51, 102, 0); }
+        }
+        
+        .playing .play-pause {
+            animation: pulse 2s infinite;
+        }
+        
+        .united-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(90deg, #ff3366, #33ccff);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 767px) {
+            h1 { font-size: 2.2rem; }
+            .player, .playlist { padding: 20px; }
+            .album-cover { width: 200px; height: 200px; }
+            .upload-buttons { flex-direction: column; }
+            .auth-container { padding: 20px; }
+        }
+        
+        /* Показываем/скрываем элементы в зависимости от состояния */
+        .player-container, .user-info, .footer-note {
+            display: none;
+        }
+        
+        .player-container.active, .user-info.active, .footer-note.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-compact-disc"></i>
+                <h1>UNITED</h1>
+                <i class="fas fa-music"></i>
+            </div>
+            <p class="subtitle">Единый музыкальный плеер для всех ваших треков</p>
+        </header>
+        
+        <!-- Информация о пользователе -->
+        <div class="user-info" id="userInfo">
+            <div class="user-details">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div class="user-name" id="userName">Пользователь</div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Выйти
+            </button>
+        </div>
+        
+        <!-- Форма регистрации -->
+        <div class="auth-container active" id="registerForm">
+            <h2><i class="fas fa-user-plus"></i> Регистрация</h2>
+            <form class="auth-form" id="registerFormElement">
+                <div class="form-group">
+                    <label for="regUsername">Имя пользователя*</label>
+                    <input type="text" id="regUsername" placeholder="Введите имя" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email*</label>
+                    <input type="email" id="regEmail" placeholder="Введите email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль*</label>
+                    <input type="password" id="regPassword" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="auth-btn">Зарегистрироваться</button>
+            </form>
+            <div class="auth-switch">
+                Уже есть аккаунт? <a id="showLogin">Войти</a>
+            </div>
+        </div>
+        
+        <!-- Форма входа -->
+        <div class="auth-container" id="loginForm">
+            <h2><i class="fas fa-sign-in-alt"></i> Вход</h2>
+            <form class="auth-form" id="loginFormElement">
+                <div class="form-group">
+                    <label for="loginIdentifier">Email или имя пользователя*</label>
+                    <input type="text" id="loginIdentifier" placeholder="Введите email или имя" required>
+                    <div class="login-info">Можно использовать email или имя пользователя</div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль*</label>
+                    <input type="password" id="loginPassword" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="auth-btn">Войти</button>
+            </form>
+            <div class="auth-switch">
+                Нет аккаунта? <a id="showRegister">Зарегистрироваться</a>
+            </div>
+        </div>
+        
+        <!-- Основной контент (показывается после входа) -->
+        <div class="player-container" id="playerContainer">
+            <div class="player">
+                <h2><i class="fas fa-play-circle"></i> United Player</h2>
+                
+                <div class="current-track">
+                    <div class="album-cover">
+                        <div class="united-badge">UNITED</div>
+                        <img id="currentCover" src="https://images.unsplash.com/photo-1519281682544-5f37c5f3d4c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Обложка трека">
+                    </div>
+                    <h3 class="track-title" id="currentTitle">Плейлист пуст</h3>
+                    <p class="track-artist" id="currentArtist">Добавьте треки для воспроизведения</p>
+                </div>
+                
+                <div class="progress-area">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <div class="timer">
+                        <span class="current-time" id="currentTime">0:00</span>
+                        <span class="duration" id="duration">0:00</span>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn" disabled>
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-pause" id="playPauseBtn" disabled>
+                        <i class="fas fa-play" id="playPauseIcon"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn" disabled>
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                </div>
+                
+                <div class="volume-container">
+                    <i class="fas fa-volume-up"></i>
+                    <div class="volume-slider" id="volumeSlider">
+                        <div class="volume-percentage" id="volumePercentage"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="playlist">
+                <h2><i class="fas fa-list"></i> United Playlist</h2>
+                
+                <div class="playlist-items-container" id="playlistContainer">
+                    <ul class="playlist-items" id="playlist">
+                        <!-- Пустой плейлист -->
+                        <div class="empty-playlist">
+                            <i class="fas fa-music"></i>
+                            <p>Ваш плейлист пуст</p>
+                            <p>Добавьте треки с помощью кнопок ниже</p>
+                        </div>
+                    </ul>
+                </div>
+                
+                <div class="add-track-container">
+                    <div class="upload-section">
+                        <div class="upload-buttons">
+                            <label for="fileInput" class="upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i> Загрузить MP3
+                            </label>
+                            <button class="upload-btn" id="urlUploadBtn">
+                                <i class="fas fa-link"></i> По ссылке
+                            </button>
+                        </div>
+                        
+                        <div class="url-input-container" id="urlInputContainer" style="display: none;">
+                            <input type="text" class="url-input" id="trackUrlInput" placeholder="Вставьте ссылку на MP3 файл">
+                            <button class="url-add-btn" id="addUrlTrackBtn">
+                                <i class="fas fa-plus"></i> Добавить
+                            </button>
+                        </div>
+                        
+                        <input type="file" id="fileInput" class="file-input" accept=".mp3,audio/*" multiple>
+                        
+                        <div class="upload-info">
+                            Загружайте файлы с устройства или добавляйте по ссылке
+                        </div>
+                        
+                        <div class="uploaded-files" id="uploadedFiles">
+                            <h4>Загруженные файлы:</h4>
+                            <div style="color: #888; font-style: italic; padding: 10px;">Файлы еще не загружены</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-note" id="footerNote">
+            <p>United Music Player - единое пространство для вашей музыки. Поддерживает загрузку MP3 файлов и добавление треков по ссылкам.</p>
+        </div>
+    </div>
+
+    <script>
+        // Система аутентификации (простая, на localStorage)
+        class AuthSystem {
+            constructor() {
+                this.currentUser = null;
+                this.users = JSON.parse(localStorage.getItem('united_users')) || [];
+            }
+            
+            // Регистрация нового пользователя
+            register(username, email, password) {
+                // Проверяем, существует ли пользователь с таким email или именем
+                const existingUserByEmail = this.users.find(user => user.email === email);
+                const existingUserByName = this.users.find(user => user.username === username);
+                
+                if (existingUserByEmail) {
+                    return { success: false, message: 'Пользователь с таким email уже существует' };
+                }
+                
+                if (existingUserByName) {
+                    return { success: false, message: 'Пользователь с таким именем уже существует' };
+                }
+                
+                // Создаем нового пользователя
+                const newUser = {
+                    id: Date.now(),
+                    username,
+                    email,
+                    password, // В реальном приложении пароль должен хешироваться!
+                    createdAt: new Date().toISOString(),
+                    playlists: {
+                        default: [] // Пустой плейлист по умолчанию
+                    }
+                };
+                
+                this.users.push(newUser);
+                localStorage.setItem('united_users', JSON.stringify(this.users));
+                
+                // Автоматически входим после регистрации
+                this.login(email, password);
+                
+                return { success: true, user: newUser };
+            }
+            
+            // Вход пользователя по email ИЛИ имени пользователя
+            login(identifier, password) {
+                // Ищем пользователя по email ИЛИ имени пользователя
+                const user = this.users.find(user => 
+                    (user.email === identifier || user.username === identifier) && 
+                    user.password === password
+                );
+                
+                if (!user) {
+                    return { success: false, message: 'Неверные данные для входа. Проверьте email/имя и пароль.' };
+                }
+                
+                this.currentUser = user;
+                localStorage.setItem('united_current_user', JSON.stringify(user));
+                
+                return { success: true, user };
+            }
+            
+            // Выход пользователя
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('united_current_user');
+            }
+            
+            // Получение текущего пользователя
+            getCurrentUser() {
+                if (!this.currentUser) {
+                    const storedUser = localStorage.getItem('united_current_user');
+                    if (storedUser) {
+                        this.currentUser = JSON.parse(storedUser);
+                    }
+                }
+                return this.currentUser;
+            }
+            
+            // Обновление данных пользователя (например, плейлиста)
+            updateUser(user) {
+                const index = this.users.findIndex(u => u.id === user.id);
+                if (index !== -1) {
+                    this.users[index] = user;
+                    localStorage.setItem('united_users', JSON.stringify(this.users));
+                    
+                    if (this.currentUser && this.currentUser.id === user.id) {
+                        this.currentUser = user;
+                        localStorage.setItem('united_current_user', JSON.stringify(user));
+                    }
+                }
+            }
+        }
+
+        // Инициализация системы аутентификации
+        const authSystem = new AuthSystem();
+
+        // Элементы DOM для аутентификации
+        const registerForm = document.getElementById('registerForm');
+        const loginForm = document.getElementById('loginForm');
+        const registerFormElement = document.getElementById('registerFormElement');
+        const loginFormElement = document.getElementById('loginFormElement');
+        const showLoginBtn = document.getElementById('showLogin');
+        const showRegisterBtn = document.getElementById('showRegister');
+        const userInfo = document.getElementById('userInfo');
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const playerContainer = document.getElementById('playerContainer');
+        const footerNote = document.getElementById('footerNote');
+
+        // Элементы DOM для плеера
+        const audioPlayer = new Audio();
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumePercentage = document.getElementById('volumePercentage');
+        const currentCover = document.getElementById('currentCover');
+        const currentTitle = document.getElementById('currentTitle');
+        const currentArtist = document.getElementById('currentArtist');
+        const playlistEl = document.getElementById('playlist');
+        const fileInput = document.getElementById('fileInput');
+        const uploadedFilesEl = document.getElementById('uploadedFiles');
+        const trackUrlInput = document.getElementById('trackUrlInput');
+        const addUrlTrackBtn = document.getElementById('addUrlTrackBtn');
+        const urlUploadBtn = document.getElementById('urlUploadBtn');
+        const urlInputContainer = document.getElementById('urlInputContainer');
+
+        // Переменные состояния
+        let tracks = [];
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let uploadedFiles = [];
+
+        // Функции для работы с UI
+        function showAuthForm(formToShow) {
+            registerForm.classList.remove('active');
+            loginForm.classList.remove('active');
+            formToShow.classList.add('active');
+        }
+
+        function showApp() {
+            // Скрываем формы авторизации
+            registerForm.classList.remove('active');
+            loginForm.classList.remove('active');
+            
+            // Показываем приложение
+            playerContainer.classList.add('active');
+            userInfo.classList.add('active');
+            footerNote.classList.add('active');
+        }
+
+        function updateUserInfo(user) {
+            userAvatar.textContent = user.username.charAt(0).toUpperCase();
+            userName.textContent = user.username;
+        }
+
+        // Обработчики событий для аутентификации
+        showLoginBtn.addEventListener('click', () => showAuthForm(loginForm));
+        showRegisterBtn.addEventListener('click', () => showAuthForm(registerForm));
+
+        registerFormElement.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            
+            if (!username || !email || !password) {
+                alert("Пожалуйста, заполните все поля");
+                return;
+            }
+            
+            const result = authSystem.register(username, email, password);
+            
+            if (result.success) {
+                updateUserInfo(result.user);
+                showApp();
+                loadUserPlaylist();
+            } else {
+                alert(result.message);
+            }
+        });
+
+        loginFormElement.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!identifier || !password) {
+                alert("Пожалуйста, заполните все поля");
+                return;
+            }
+            
+            const result = authSystem.login(identifier, password);
+            
+            if (result.success) {
+                updateUserInfo(result.user);
+                showApp();
+                loadUserPlaylist();
+            } else {
+                alert(result.message);
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            authSystem.logout();
+            playerContainer.classList.remove('active');
+            userInfo.classList.remove('active');
+            footerNote.classList.remove('active');
+            showAuthForm(loginForm);
+            
+            // Очищаем плейлист
+            tracks = [];
+            renderPlaylist();
+            resetPlayer();
+        });
+
+        // Загрузка плейлиста пользователя
+        function loadUserPlaylist() {
+            const user = authSystem.getCurrentUser();
+            if (user && user.playlists && user.playlists.default) {
+                tracks = user.playlists.default;
+                
+                if (tracks.length > 0) {
+                    currentTrackIndex = 0;
+                    loadTrack(currentTrackIndex);
+                    playPauseBtn.disabled = false;
+                    prevBtn.disabled = false;
+                    nextBtn.disabled = false;
+                } else {
+                    resetPlayer();
+                }
+                
+                renderPlaylist();
+                updateUploadedFilesList();
+            }
+        }
+
+        // Сохранение плейлиста пользователя
+        function saveUserPlaylist() {
+            const user = authSystem.getCurrentUser();
+            if (user) {
+                user.playlists.default = tracks;
+                authSystem.updateUser(user);
+            }
+        }
+
+        // Функции плеера
+        function resetPlayer() {
+            currentTitle.textContent = 'Плейлист пуст';
+            currentArtist.textContent = 'Добавьте треки для воспроизведения';
+            progress.style.width = '0%';
+            currentTimeEl.textContent = '0:00';
+            durationEl.textContent = '0:00';
+            playPauseBtn.disabled = true;
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            
+            if (isPlaying) {
+                pauseTrack();
+            }
+        }
+
+        function loadTrack(index) {
+            if (index < 0 || index >= tracks.length) return;
+            
+            const track = tracks[index];
+            audioPlayer.src = track.src;
+            currentCover.src = track.cover;
+            currentTitle.textContent = track.title;
+            currentArtist.textContent = track.artist;
+            
+            // Помечаем активный трек в плейлисте
+            document.querySelectorAll('.playlist-item').forEach((item, i) => {
+                if (i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Добавляем класс для анимации обложки
+            document.querySelector('.player').classList.add('playing');
+            
+            // Если плеер был на паузе, запускаем трек
+            if (isPlaying) {
+                playTrack();
+            }
+            
+            // Сбрасываем прогресс
+            progress.style.width = '0%';
+            currentTimeEl.textContent = '0:00';
+            
+            // Устанавливаем длительность трека когда метаданные загружены
+            audioPlayer.onloadedmetadata = () => {
+                const duration = audioPlayer.duration;
+                if (duration && !isNaN(duration)) {
+                    const minutes = Math.floor(duration / 60);
+                    const seconds = Math.floor(duration % 60);
+                    const durationText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                    durationEl.textContent = durationText;
+                    
+                    // Обновляем длительность в плейлисте
+                    if (tracks[index]) {
+                        tracks[index].duration = durationText;
+                        renderPlaylist();
+                        saveUserPlaylist();
+                    }
+                }
+            };
+        }
+
+        function playTrack() {
+            if (tracks.length === 0) return;
+            
+            isPlaying = true;
+            audioPlayer.play().then(() => {
+                playPauseIcon.className = 'fas fa-pause';
+                document.querySelector('.player').classList.add('playing');
+            }).catch(error => {
+                console.error("Ошибка воспроизведения:", error);
+                isPlaying = false;
+                playPauseIcon.className = 'fas fa-play';
+                document.querySelector('.player').classList.remove('playing');
+                alert("Не удалось воспроизвести трек. Возможно, файл поврежден или недоступен.");
+            });
+        }
+
+        function pauseTrack() {
+            isPlaying = false;
+            audioPlayer.pause();
+            playPauseIcon.className = 'fas fa-play';
+            document.querySelector('.player').classList.remove('playing');
+        }
+
+        function nextTrack() {
+            if (tracks.length === 0) return;
+            
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            loadTrack(currentTrackIndex);
+        }
+
+        function prevTrack() {
+            if (tracks.length === 0) return;
+            
+            currentTrackIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(currentTrackIndex);
+        }
+
+        function updateProgress(e) {
+            const { duration, currentTime } = e.srcElement;
+            
+            if (duration && !isNaN(duration)) {
+                const progressPercent = (currentTime / duration) * 100;
+                progress.style.width = `${progressPercent}%`;
+                
+                const formatTime = (time) => {
+                    if (isNaN(time)) return "0:00";
+                    const minutes = Math.floor(time / 60);
+                    const seconds = Math.floor(time % 60);
+                    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                };
+                
+                currentTimeEl.textContent = formatTime(currentTime);
+                
+                if (durationEl.textContent === '0:00') {
+                    durationEl.textContent = formatTime(duration);
+                }
+            }
+        }
+
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audioPlayer.duration;
+            
+            if (duration && !isNaN(duration)) {
+                audioPlayer.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        function updateVolumeSlider() {
+            const volume = audioPlayer.volume;
+            volumePercentage.style.width = `${volume * 100}%`;
+        }
+
+        function setVolume(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const volume = Math.max(0, Math.min(1, clickX / width));
+            
+            audioPlayer.volume = volume;
+            updateVolumeSlider();
+        }
+
+        function renderPlaylist() {
+            playlistEl.innerHTML = '';
+            
+            if (tracks.length === 0) {
+                playlistEl.innerHTML = `
+                    <div class="empty-playlist">
+                        <i class="fas fa-music"></i>
+                        <p>Ваш плейлист пуст</p>
+                        <p>Добавьте треки с помощью кнопок ниже</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            tracks.forEach((track, index) => {
+                const li = document.createElement('li');
+                li.className = `playlist-item ${index === currentTrackIndex ? 'active' : ''}`;
+                li.dataset.index = index;
+                
+                li.innerHTML = `
+                    <div class="playlist-item-cover">
+                        <img src="${track.cover}" alt="${track.title}" onerror="this.src='https://images.unsplash.com/photo-1519281682544-5f37c5f3d4c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="playlist-item-info">
+                        <div class="playlist-item-title">${track.title}</div>
+                        <div class="playlist-item-artist">${track.artist}</div>
+                        ${track.genre ? `<div class="genre-tag">${track.genre}</div>` : ''}
+                    </div>
+                    <div class="playlist-item-duration">${track.duration}</div>
+                `;
+                
+                li.addEventListener('click', () => {
+                    currentTrackIndex = index;
+                    loadTrack(currentTrackIndex);
+                    if (isPlaying) playTrack();
+                });
+                
+                playlistEl.appendChild(li);
+            });
+        }
+
+        function handleFileUpload(files) {
+            const user = authSystem.getCurrentUser();
+            if (!user) {
+                alert("Пожалуйста, войдите в систему");
+                return;
+            }
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                if (!file.type.startsWith('audio/')) {
+                    alert(`Файл "${file.name}" не является аудио файлом.`);
+                    continue;
+                }
+                
+                const fileURL = URL.createObjectURL(file);
+                
+                const newTrack = {
+                    title: file.name.replace(/\.[^/.]+$/, ""),
+                    artist: user.username,
+                    src: fileURL,
+                    cover: "https://images.unsplash.com/photo-1519281682544-5f37c5f3d4c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    duration: "0:00",
+                    genre: "Загружено",
+                    isUploaded: true,
+                    uploadedAt: new Date().toISOString()
+                };
+                
+                tracks.push(newTrack);
+                
+                uploadedFiles.push({
+                    name: file.name,
+                    size: formatFileSize(file.size),
+                    url: fileURL
+                });
+                
+                updateUploadedFilesList();
+            }
+            
+            renderPlaylist();
+            saveUserPlaylist();
+            
+            if (tracks.length === files.length) {
+                currentTrackIndex = tracks.length - files.length;
+                loadTrack(currentTrackIndex);
+                playPauseBtn.disabled = false;
+                prevBtn.disabled = false;
+                nextBtn.disabled = false;
+            }
+            
+            fileInput.value = '';
+            
+            if (files.length > 0) {
+                alert(`United: Успешно загружено ${files.length} файл(ов)!`);
+            }
+        }
+
+        function addTrackByUrl() {
+            const user = authSystem.getCurrentUser();
+            if (!user) {
+                alert("Пожалуйста, войдите в систему");
+                return;
+            }
+            
+            const url = trackUrlInput.value.trim();
+            
+            if (!url) {
+                alert("United: Введите ссылку на MP3 файл");
+                return;
+            }
+            
+            try {
+                new URL(url);
+            } catch (e) {
+                alert("United: Неверный формат ссылки");
+                return;
+            }
+            
+            const newTrack = {
+                title: `Трек по ссылке ${tracks.length + 1}`,
+                artist: user.username,
+                src: url,
+                cover: "https://images.unsplash.com/photo-1519281682544-5f37c5f3d4c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                duration: "0:00",
+                genre: "По ссылке",
+                isUrlTrack: true,
+                addedAt: new Date().toISOString()
+            };
+            
+            tracks.push(newTrack);
+            renderPlaylist();
+            saveUserPlaylist();
+            
+            trackUrlInput.value = '';
+            urlInputContainer.style.display = 'none';
+            
+            if (tracks.length === 1) {
+                currentTrackIndex = 0;
+                loadTrack(currentTrackIndex);
+                playPauseBtn.disabled = false;
+                prevBtn.disabled = false;
+                nextBtn.disabled = false;
+            }
+            
+            alert("United: Трек успешно добавлен по ссылке!");
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function updateUploadedFilesList() {
+            uploadedFilesEl.innerHTML = '<h4>Загруженные файлы:</h4>';
+            
+            if (uploadedFiles.length === 0) {
+                uploadedFilesEl.innerHTML += '<div style="color: #888; font-style: italic; padding: 10px;">Файлы еще не загружены</div>';
+                return;
+            }
+            
+            uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'uploaded-file-item';
+                fileItem.innerHTML = `
+                    <span>${file.name}</span>
+                    <span>${file.size}</span>
+                `;
+                uploadedFilesEl.appendChild(fileItem);
+            });
+        }
+
+        // Инициализация приложения
+        function initApp() {
+            // Проверяем, есть ли авторизованный пользователь
+            const currentUser = authSystem.getCurrentUser();
+            
+            if (currentUser) {
+                // Пользователь авторизован, показываем приложение
+                updateUserInfo(currentUser);
+                showApp();
+                loadUserPlaylist();
+            } else {
+                // Пользователь не авторизован, показываем форму входа
+                showAuthForm(loginForm);
+            }
+            
+            // Устанавливаем громкость
+            audioPlayer.volume = 0.7;
+            updateVolumeSlider();
+            
+            // Добавляем обработчики событий
+            addEventListeners();
+        }
+
+        function addEventListeners() {
+            // Кнопка воспроизведения/паузы
+            playPauseBtn.addEventListener('click', () => {
+                if (tracks.length === 0) return;
+                
+                if (isPlaying) {
+                    pauseTrack();
+                } else {
+                    playTrack();
+                }
+            });
+            
+            // Кнопки следующего/предыдущего трека
+            nextBtn.addEventListener('click', nextTrack);
+            prevBtn.addEventListener('click', prevTrack);
+            
+            // Обновление прогресса
+            audioPlayer.addEventListener('timeupdate', updateProgress);
+            audioPlayer.addEventListener('ended', nextTrack);
+            
+            // Клик по прогресс-бару
+            progressBar.addEventListener('click', setProgress);
+            
+            // Клик по ползунку громкости
+            volumeSlider.addEventListener('click', setVolume);
+            
+            // Загрузка файлов
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files);
+                }
+            });
+            
+            // Кнопка загрузки по ссылке
+            urlUploadBtn.addEventListener('click', () => {
+                urlInputContainer.style.display = urlInputContainer.style.display === 'none' ? 'flex' : 'none';
+            });
+            
+            // Добавление трека по ссылке
+            addUrlTrackBtn.addEventListener('click', addTrackByUrl);
+            trackUrlInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addTrackByUrl();
+            });
+            
+            // Перетаскивание файлов
+            document.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                document.body.style.backgroundColor = 'rgba(255, 51, 102, 0.1)';
+            });
+            
+            document.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                document.body.style.backgroundColor = '';
+            });
+            
+            document.addEventListener('drop', (e) => {
+                e.preventDefault();
+                document.body.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length > 0) {
+                    handleFileUpload(e.dataTransfer.files);
+                }
+            });
+            
+            // Обработка ошибок аудио
+            audioPlayer.addEventListener('error', (e) => {
+                console.error("Ошибка загрузки аудио:", e);
+                alert("United: Не удалось загрузить аудиофайл. Проверьте ссылку или выберите другой файл.");
+            });
+        }
+
+        // Запуск приложения при загрузке страницы
+        window.addEventListener('DOMContentLoaded', initApp);
+        
+        trackUrlInput.placeholder = "Пример: https://example.com/track.mp3";
+        
+        // Добавляем пример пользователя для тестирования
+        window.addEventListener('load', () => {
+            // Автоматически создаем тестового пользователя если нет пользователей
+            if (authSystem.users.length === 0) {
+                const testUsers = [
+                    { username: "Демо", email: "demo@united.com", password: "demo123" },
+                    { username: "Музыкант", email: "music@united.com", password: "music123" },
+                    { username: "Слушатель", email: "listener@united.com", password: "listen123" }
+                ];
+                
+                testUsers.forEach(user => {
+                    authSystem.register(user.username, user.email, user.password);
+                });
+                
+                // Выходим из всех пользователей
+                authSystem.logout();
+                
+                console.log("Созданы тестовые пользователи:");
+                console.log("1. demo@united.com / demo123 (имя: Демо)");
+                console.log("2. music@united.com / music123 (имя: Музыкант)");
+                console.log("3. listener@united.com / listen123 (имя: Слушатель)");
+                console.log("Можно войти по email или имени пользователя!");
+            }
+        });
+    </script>
+</body>
+</html>
